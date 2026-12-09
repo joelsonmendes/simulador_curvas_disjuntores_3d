@@ -26,7 +26,7 @@ export class TimeCurrentGraph{
     ctx.fillStyle="#071321";ctx.fillRect(0,0,W,H);
 
     // zonas
-    const x105=this.xToPx(1.05,W,p), x3=this.xToPx(3,W,p), x30=this.xToPx(30,W,p);
+    const x105=this.xToPx(1.13,W,p), x3=this.xToPx(3,W,p), x30=this.xToPx(30,W,p);
     ctx.fillStyle="rgba(47,187,122,.08)";ctx.fillRect(p.l,p.t,x105-p.l,H-p.t-p.b);
     ctx.fillStyle="rgba(243,187,62,.06)";ctx.fillRect(x105,p.t,x3-x105,H-p.t-p.b);
     ctx.fillStyle="rgba(238,89,102,.05)";ctx.fillRect(x3,p.t,x30-x3,H-p.t-p.b);
@@ -54,13 +54,13 @@ export class TimeCurrentGraph{
       ctx.strokeStyle=rgb;ctx.fillStyle=rgb;ctx.lineWidth=2.3;
       const pts=[];
       for(let i=0;i<=100;i++){
-        const m=1.06+(cv.magMin-1.06)*i/100;
+        const m=1.131+(cv.magMin-1.131)*i/100;
         const t=estimateTrip(key,m).seconds;
         pts.push([this.xToPx(m,W,p),this.yToPx(t,H,p)]);
       }
       ctx.beginPath();pts.forEach((pt,i)=>i?ctx.lineTo(...pt):ctx.moveTo(...pt));ctx.stroke();
 
-      // faixa de tolerância didática
+      // traço ilustrativo, não faixa de tolerância normativa
       ctx.globalAlpha=.12;ctx.lineWidth=9;ctx.beginPath();pts.forEach((pt,i)=>i?ctx.lineTo(...pt):ctx.moveTo(...pt));ctx.stroke();ctx.globalAlpha=1;
 
       const x1=this.xToPx(cv.magMin,W,p), x2=this.xToPx(cv.magMax,W,p);
@@ -76,7 +76,7 @@ export class TimeCurrentGraph{
     ctx.fillStyle="#fff";ctx.textAlign="center";ctx.font="800 11px system-ui";ctx.fillText(`I = ${this.currentMultiple.toFixed(1)} × In`,cx,2);
 
     ctx.fillStyle="#b9c9da";ctx.font="12px system-ui";ctx.textAlign="center";ctx.fillText("Múltiplo da corrente nominal (I / In)",(p.l+W-p.r)/2,H-10);
-    ctx.save();ctx.translate(15,(p.t+H-p.b)/2);ctx.rotate(-Math.PI/2);ctx.fillText("Tempo de disparo (escala log)",0,0);ctx.restore();
+    ctx.save();ctx.translate(15,(p.t+H-p.b)/2);ctx.rotate(-Math.PI/2);ctx.fillText("Tempo ilustrativo (escala log)",0,0);ctx.restore();
   }
 }
 function hexToRgba(hex,a){const h=hex.replace("#","");const n=parseInt(h,16);return `rgba(${n>>16},${(n>>8)&255},${n&255},${a})`}
