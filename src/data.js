@@ -27,7 +27,7 @@ export const LESSONS = [
   },
   {
     title:"Passo 3 — Região térmica",
-    body:`<p>Entre aproximadamente 1,13 e alguns múltiplos de In, o comportamento é dominado pelo <strong>bimetal</strong>.</p>
+    body:`<p>A IEC 60898-1 prevê ensaio convencional de não disparo a 1,13 × In e de disparo a 1,45 × In, sob condições especificadas. Em 2,55 × In, o ensaio a frio é de 1 a 60 s (In ≤ 32 A) ou 1 a 120 s (In > 32 A). A curva animada é ilustrativa.</p>
     <p>Quanto maior a corrente, maior o aquecimento e menor o tempo para o disparo. A curva é inversa no tempo.</p>`
   },
   {
@@ -49,9 +49,9 @@ export const CHALLENGES = [
     why:"A curva B possui a faixa magnética ilustrativa mais baixa, de 3 a 5 × In."
   },
   {
-    text:"Um motor apresenta pico de partida de aproximadamente 7 × In por um curto intervalo. Qual curva tende a ser menos suscetível a disparo magnético durante esse pico do que a curva B?",
+    text:"Um motor apresenta pico de partida de aproximadamente 7 × In por um curto intervalo. Entre B e C, qual curva pode tolerar esse pico sem disparo magnético instantâneo? (A curva D não é avaliada neste exemplo.)",
     answer:"C",
-    why:"A curva C tem faixa magnética ilustrativa de 5 a 10 × In e, em comparação didática, lida melhor com picos moderados."
+    why:"A curva C tem faixa magnética ilustrativa de 5 a 10 × In e, em comparação didática, pode não atuar instantaneamente a 7 × In; isso não garante ausência de disparo. Consulte o catálogo."
   },
   {
     text:"Qual curva apresenta, no simulador, a maior faixa de disparo magnético instantâneo?",
