@@ -31,7 +31,7 @@ import("./threeScene.js").then(({BreakerScene})=>{
   console.error(err);
 });
 
-function tripInfo(){return estimateTrip(state.curve,state.multiple)}
+function tripInfo(){return estimateTrip(state.curve,state.multiple,state.rated)}
 function setScenario(){
   state.load=ui.load.value;state.scenario=ui.scenario.value;
   const m=scenarioMultiple(state.scenario,LOADS[state.load]);
@@ -55,8 +55,8 @@ function updateGraphChips(){
 function updateStatus(){
   const info=tripInfo();
   ui.mechanism.textContent=mechanismLabel(info.mechanism);
-  ui.tripTime.textContent=state.tripped?"Circuito interrompido":formatTime(info.seconds);
-  const temp=Math.round(25+state.heat*105);ui.temp.textContent=`${temp} °C`;
+  ui.tripTime.textContent=state.tripped?"Circuito interrompido (animação)":info.description;
+  const temp=Math.round(25+state.heat*105);ui.temp.textContent=`${temp} °C (ilustrativo)`;
   if(state.tripped){ui.state.textContent="Desarmado";ui.badge.textContent="DESARMADO";ui.badge.className="badge state-trip"}
   else{ui.state.textContent="Ligado";ui.badge.textContent="LIGADO";ui.badge.className="badge state-on"}
 }
@@ -81,7 +81,7 @@ function tick(now){
       state.heat+=(thermalTarget-state.heat)*dt*.9*state.speed;
     }else if(info.mechanism==="magnetic"){state.heat=Math.min(.15,state.heat+dt*.1)}
     const progress=isFinite(info.seconds)?Math.min(1,state.elapsed/info.seconds):0;
-    if(isFinite(info.seconds)&&state.elapsed>=info.seconds&&state.multiple>1.05){state.tripped=true;state.running=false;playClick()}
+    if(isFinite(info.seconds)&&state.elapsed>=info.seconds&&state.multiple>1.13){state.tripped=true;state.running=false;playClick()}
     scene?.updateSimulation({curve:state.curve,heat:state.heat,tripProgress:progress,tripped:state.tripped,mechanism:info.mechanism});
     updateStatus()
   }
@@ -96,9 +96,9 @@ function renderLesson(){
 function renderComparison(){
   if(!state.compare)return;
   ui.comparisonCards.innerHTML=["B","C","D"].map(k=>{
-    const c=CURVES[k],r=estimateTrip(k,state.multiple);
+    const c=CURVES[k],r=estimateTrip(k,state.multiple,state.rated);
     return `<article class="compare-card"><h3>Curva ${k}</h3><div class="range">Magnético: ${c.magMin}–${c.magMax} × In</div>
-    <p>${c.summary}</p><div class="result"><strong>${mechanismLabel(r.mechanism)}</strong><br><span>${formatTime(r.seconds)}</span></div></article>`
+    <p>${c.summary}</p><div class="result"><strong>${mechanismLabel(r.mechanism)}</strong><br><span>${r.description}</span></div></article>`
   }).join("")
 }
 function setCompare(on){
